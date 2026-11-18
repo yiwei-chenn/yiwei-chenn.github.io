@@ -8,7 +8,7 @@
   <title>Yiwei Chen</title>
   <meta name="keywords"
     content="Yiwei Chen,陈一苇,陳一葦,homepage,XJTU,Xi'an Jiaotong University,MSU,Michigan State University,
-    trustworthy,LLM,MLLM,multi-modal learning,unlearning,post-training">
+    trustworthy,LLM,MLLM,multi-modal learning,unlearning,post-training,GUI agents,multi-agent systems,world models">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261005e">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261117k">
   <script>(function(){if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌏</text></svg>">
 </head>
@@ -48,13 +48,16 @@
             <div class="about-grid">
               <div class="about-text">
                 <h1 class="about-name">Yiwei Chen<span class="about-name-cn">陈一苇</span></h1>
-                <p>I am a CS Ph.D. student focusing on Trustworthy ML and Scalable AI at <a
+                <p>I am a CS Ph.D. student at <a
                     href="https://engineering.msu.edu/about/departments/cse">Michigan State University</a> (MSU),
-                    where my advisor is Prof. <a href="https://lsjxjtu.github.io/">Sijia Liu</a>.
-                    Before that, I earned both my Bachelor's and Master's degrees from
+                    advised by Prof. <a href="https://lsjxjtu.github.io/">Sijia Liu</a>, working on AI agents and
+                    trustworthy foundation models. Before that, I earned both my Bachelor's and Master's degrees from
                     <a href="http://en.xjtu.edu.cn/">Xi'an Jiaotong University</a> (XJTU), where I was admitted
                     via the <a href="https://en.wikipedia.org/wiki/Special_Class_for_the_Gifted_Young">Special
-                    Class for the Gifted Young</a>.
+                    Class for the <span class="nowrap">Gifted Young</span></a>.
+                </p>
+                <p class="about-aside">I&rsquo;m curious by nature 🔭 and enjoy learning new things just for fun ✨.
+                    <span class="nowrap">One day,</span> I hope humanity makes it <span class="nowrap">beyond Earth! 🚀🌍</span>
                 </p>
                 <div class="social-links social-links-full">
                   <a href="./files/yiwei_cv.pdf" class="social-btn"><i class="fa-regular fa-file"></i> CV</a>
@@ -83,14 +86,14 @@
                   <heading>Research</heading>
                   <div class="section-panel research-panel">
                   <p>
-                    My research interests lie at the intersection of <strong>robust</strong> and
-                    <strong>explainable</strong> artificial intelligence, with the long-term goal of making AI systems safe and scalable.
+                    My research focuses on <strong>AI agents</strong> and the <strong>foundation models</strong> behind them:
+                    how agents act, collaborate, and improve themselves, and how to make these models safe.
                     Currently, I'm working on:
                   </p>
                   <ul class="research-list">
-                    <li><strong>Foundation Models</strong><span><span>Large Language Models</span>, <span>Multi-Modal Language Models</span>, <span>Multi-Modality</span></span></li>
-                    <li><strong>Agent &amp; Post-Training</strong><span><span>Agentic Systems</span>, <span>Multi-Agent Systems</span>, <span>GUI Agents</span>, <span>Recursive Self-Improvement</span>, <span>Reasoning</span>, <span>Post-Training</span></span></li>
-                    <li><strong>Trustworthy AI</strong><span><span>Alignment</span>, <span>Trustworthy Algorithms</span>, <span>Interpretability</span>, <span>Machine Unlearning</span></span></li>
+                    <li><strong>Agentic Systems</strong><span><span>GUI &amp; CLI Agents</span>, <span>LLM Agents</span>, <span>Multi-Agent Systems</span>, <span>Recursive Self-Improvement</span></span></li>
+                    <li><strong>Foundation Models</strong><span><span>Post-Training &amp; RL for LLMs/MLLMs</span>, <span>Reasoning</span>, <span>Evaluation</span></span></li>
+                    <li><strong>Trustworthy AI</strong><span><span>Safety &amp; Alignment</span>, <span>Machine Unlearning</span>, <span>Interpretability</span>, <span>Model Auditing</span></span></li>
                   </ul>
                     </div>
                 </td>
@@ -116,8 +119,7 @@
                           <td class="intern-org">Amazon</td>
                           <td class="intern-role">
                             <em class="intern-title">Applied Scientist Intern</em>
-                            <!-- Second line, same pattern as the Cisco row:
-                            <div class="intern-meta"><strong>Topic:</strong> … &nbsp;|&nbsp; <strong>Mentor:</strong> …</div> -->
+                            <div class="intern-meta">Latent Page Memory for Consistent GUI World Modeling</div>
                           </td>
                           <td class="intern-date">May 2026 &ndash; Aug. 2026</td>
                         </tr>
@@ -127,8 +129,8 @@
                           </td>
                           <td class="intern-org">Cisco</td>
                           <td class="intern-role">
-                            <em class="intern-title">PhD Intern</em>
-                            <!-- <div class="intern-meta"><strong>Topic:</strong> … &nbsp;|&nbsp; <strong>Mentor:</strong> …</div> -->
+                            <em class="intern-title">Research Intern</em>
+                            <div class="intern-meta">LLMs for CVE Exploit Generation in Cybersecurity</div>
                           </td>
                           <td class="intern-date">May 2025 &ndash; Oct. 2025</td>
                         </tr>
@@ -159,7 +161,7 @@
                   <li> <strong>2026-07</strong>  Two papers accepted at COLM'26, including one as first author! </li>
                   <li> <strong>2026-05</strong>  Joined Amazon as an Applied Scientist Intern this summer! </li>
                   <li> <strong>2026-01</strong>  Two first-author papers accepted at ICLR'26! </li>
-                  <li> <strong>2025-05</strong>  Joined Cisco as a PhD Intern! </li>
+                  <li> <strong>2025-05</strong>  Joined Cisco as a Research Intern! </li>
                   <li> <strong>2025-05</strong>  <a href="https://arxiv.org/abs/2506.14003">Unlearning Isn't Invisible</a> on detecting unlearning traces in LLMs from model outputs! </li>
                   <li> <strong>2025-03</strong>  <a href="https://arxiv.org/abs/2503.11832">Safety Mirage</a> on the application of machine unlearning to VLM safety alignment, my first project as a PhD student! </li>
                   <li> <strong>2024-08</strong>  Started PhD journey at Michigan State University! </li>
@@ -178,6 +180,36 @@
           <heading>Selected Publications</heading>
           <p class="pub-section-intro">(* denotes equal contribution)</p>
 
+
+
+          <div class="pub-row">
+            <div class="pub-img">
+              <img src="images/projects/GUI_WM.png" alt="Latent Page Memory for GUI World Modeling" />
+              </div>
+            <div class="pub-info">
+              <papertitle>Latent Page Memory for Consistent GUI World Modeling</papertitle>
+              <br>
+              <strong>Yiwei Chen</strong>,
+              H. Xu,
+              N. Vesdapunt,
+              X. Li,
+              H. Liu,
+              C. P. Huynh,
+              S. Zhu,
+              <a href="https://lsjxjtu.github.io/">Sijia Liu</a>,
+              J. Thomas,
+              K. K. Fu
+              <br>
+              <em class="review">In Submission</em>
+              <br>
+              <span class="pub-links"><a href="https://drive.google.com/file/d/1y6Z9ukC7QKX-BaMLPReU-ZBG6PKkzEvj/view?usp=sharing">Paper</a></span>
+              <p class="pub-takeaway">A GUI world model that remembers pages stays consistent when agents return to them.</p>
+              <p>
+                ReDreamer keeps each observed page in latent memory slots and recalls it by content on revisits,
+                reaching state-of-the-art trajectory-level GUI world modeling and raising GUI-agent step accuracy.
+              </p>
+              </div>
+            </div>
 
 
           <div class="pub-row">
@@ -287,7 +319,7 @@
               <img src="images/projects/LLM_cyber.png" alt="Cybersecurity Exploit Benchmark" />
               </div>
             <div class="pub-info">
-              <papertitle>Data-Centric Benchmarking of Exploit Generation in LLMs: Understanding the Impact of Fine-Tuning</papertitle>
+              <papertitle>CVE-Conditioned Exploit Generation with LLMs: A Data-Centric Study of Benchmarking and Fine-Tuning</papertitle>
               <br>
               <strong>Yiwei Chen</strong>*,
               Lichi Li*,
@@ -373,7 +405,7 @@
       <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=a&t=n&d=qGlorgHFi5xER5UsdMEeYQRiezV20QZ3aawBjvmnNHU"></script>
       </div>
   </div>
-  <div class="site-footer">&copy; 2026 Yiwei Chen &middot; Last updated Oct 2026</div>
+  <div class="site-footer">&copy; 2026 Yiwei Chen &middot; Last updated Nov 2026</div>
   </div>
   <script>
     const _btn = document.getElementById('theme-btn');
@@ -385,6 +417,20 @@
     }
     _btn.addEventListener('click', () => _applyTheme(_root.getAttribute('data-theme') !== 'dark'));
     if (_root.getAttribute('data-theme') === 'dark') _btn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+
+    // Highlight the nav link for the section currently in view.
+    const _navLinks = [...document.querySelectorAll('.nav-center a')];
+    const _sections = _navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function _spy() {
+      const y = window.scrollY + 100;
+      let cur = null;
+      _sections.forEach(sec => { if (sec.getBoundingClientRect().top + window.scrollY <= y) cur = sec; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = _sections[_sections.length - 1];
+      _navLinks.forEach(a => a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id));
+    }
+    window.addEventListener('scroll', _spy, { passive: true });
+    window.addEventListener('resize', _spy);
+    _spy();
 
     const _news = document.querySelector('.news-scroll');
     function _newsEdge() {

@@ -308,15 +308,14 @@ img {
   font-size: 16px;
   color: #1a1a1a;
   white-space: nowrap;
-  flex: 1;
+  flex: 0 0 auto;
+  margin-right: 22px;
   border-bottom: none;
   padding-bottom: 0;
   margin-bottom: 0;
 }
+/* Section links sit right after the name, left-aligned */
 .nav-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   align-items: center;
 }
@@ -352,7 +351,7 @@ img {
   transform: scaleX(1);
 }
 .theme-toggle {
-  flex: 1;
+  margin-left: auto;
   display: flex;
   justify-content: flex-end;
   background: none;
@@ -371,6 +370,100 @@ img {
   padding-top: 62px;
   position: relative;
   z-index: 50;
+}
+/* Wide screens: the top bar becomes a fixed sidebar left of the 800px content
+   column — name with the theme toggle beside it, then small-caps section
+   links, with the section currently in view highlighted. */
+@media (min-width: 1200px) {
+  .page-toc {
+    /* Name lines up with the intro heading, first link with the bio */
+    top: 54px;
+    left: calc(50% - 370px - 175px);
+    right: auto;
+    width: 150px;
+    height: auto;
+    background: none;
+    border-bottom: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav-inner {
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc-title {
+    margin: 0;
+    font-size: 17px;
+  }
+  .theme-toggle {
+    margin: 0 0 0 10px;
+    color: #888;
+  }
+  .nav-center {
+    order: 3;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 16px;
+    border-left: 1px solid #e3e5e8;
+  }
+  .nav-center a {
+    height: auto;
+    padding: 7px 0 7px 14px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 14.5px;
+    color: #777;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-center a::after {
+    display: none;
+  }
+  .nav-center a:hover,
+  .nav-center a.active {
+    color: #1772d0;
+    border-left-color: #1772d0;
+  }
+  .main-with-toc {
+    padding-top: 28px;
+  }
+  [data-theme="dark"] .nav-center {
+    border-left-color: #2e2e33;
+  }
+  [data-theme="dark"] .nav-center a {
+    color: #a1a1aa;
+  }
+  [data-theme="dark"] .nav-center a:hover,
+  [data-theme="dark"] .nav-center a.active {
+    color: #60a5fa;
+    border-left-color: #60a5fa;
+  }
+}
+/* Dark mode for the nav: name, toggle and links in both layouts; the bar
+   background only where it is a top bar (the sidebar has none). */
+[data-theme="dark"] .toc-title {
+  color: #f4f4f5;
+}
+[data-theme="dark"] .theme-toggle,
+[data-theme="dark"] .nav-center a {
+  color: #a1a1aa;
+}
+[data-theme="dark"] .theme-toggle:hover,
+[data-theme="dark"] .nav-center a:hover {
+  color: #60a5fa;
+}
+@media (max-width: 1199px) {
+  [data-theme="dark"] .page-toc {
+    background: rgba(14, 14, 16, 0.92);
+    border-bottom-color: #27272a;
+  }
+  [data-theme="dark"] .nav-center {
+    border-top-color: #27272a;
+  }
 }
 @media (max-width: 720px) {
   .page-toc {
@@ -522,18 +615,34 @@ td.main-td {
   font-weight: 400;
   color: #555;
   margin-left: 0.5em;
-  /* Latin stack has no CJK glyphs — 'Name SC' above supplies them, with local
-     kai fonts as the fallback if the webfont fails to load. */
-  font-family: 'Name SC', 'LXGW WenKai', 'Kaiti SC', STKaiti, KaiTi, 楷体,
+  /* Prefer the system kai face (macOS Kaiti SC / STKaiti, Windows KaiTi),
+     which can't be self-hosted for licensing reasons; 'Name SC' above is the
+     fallback for devices without one, so the name never renders as tofu. */
+  font-family: 'Kaiti SC', STKaiti, KaiTi, 楷体, 'Name SC', 'LXGW WenKai',
     'Songti SC', 'Noto Serif SC', 'PingFang SC', serif;
 }
 .about-text p {
   margin: 0 0 12px 0;
   line-height: 1.6;
+  /* Avoid a lone word on a paragraph's last line where supported */
+  text-wrap: pretty;
 }
+.nowrap {
+  white-space: nowrap;
+}
+/* Personal note under the bio: set apart as an aside */
+.about-text p.about-aside {
+  font-size: 15px;
+  font-style: italic;
+  color: #6b6b70;
+}
+[data-theme="dark"] .about-text p.about-aside {
+  color: #a1a1aa;
+}
+/* Centered against the bio, so a longer bio doesn't leave a gap under the photo */
 .about-photo {
   flex: 0 0 auto;
-  padding-top: 4px;
+  align-self: center;
 }
 .hoverZoomLink {
   width: 215px;
@@ -638,17 +747,25 @@ heading::after {
 }
 .research-panel .research-list {
   padding-left: 0;
+  /* Label column sized to the longest label, shared by every row via subgrid */
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 20px;
 }
 .research-list li {
   display: grid;
-  grid-template-columns: 11em 1fr;
-  column-gap: 12px;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  column-gap: 20px;
   margin-bottom: 6px;
 }
 .research-list li > span > span {
   white-space: nowrap;
 }
 @media (max-width: 600px) {
+  .research-panel .research-list {
+    grid-template-columns: 1fr;
+  }
   .research-list li {
     grid-template-columns: 1fr;
     margin-bottom: 8px;
@@ -1110,25 +1227,27 @@ em.review {
   white-space: nowrap;
   padding-right: 14px;
 }
-.intern-role {
+/* The divider is a rule on the cell, not a "|" glyph, so it spans the title
+   and the project line and both start at the same left edge. */
+.internship-table td.intern-role {
+  padding-left: 14px;
   padding-right: 12px;
+  border-left: 1px solid #ddd;
 }
-.intern-role::before {
-  content: "|";
-  color: #ccc;
-  margin-right: 14px;
-}
+/* Title and dates use the page's text color; only the project line is muted */
 .intern-title {
-  color: #555;
+  color: inherit;
+  font-style: normal;
 }
 .intern-meta {
-  font-size: 13.5px;
-  color: #666;
-  margin-top: 3px;
+  font-size: 14px;
+  color: #777;
+  margin-top: 2px;
+  line-height: 1.4;
 }
 .intern-date {
   text-align: right;
-  color: #666;
+  color: inherit;
   font-size: 14px;
   white-space: nowrap;
 }
@@ -1143,13 +1262,21 @@ em.review {
   width: 80px;
   object-position: center;
 }
-[data-theme="dark"] .intern-title,
-[data-theme="dark"] .intern-meta,
-[data-theme="dark"] .intern-date {
+[data-theme="dark"] .intern-meta {
   color: #a1a1aa;
 }
-[data-theme="dark"] .intern-role::before {
-  color: #52525b;
+[data-theme="dark"] .internship-table td.intern-role {
+  border-left-color: #3f3f46;
+}
+.internship-table td.intern-org {
+  padding-right: 16px;
+}
+/* On phones the rows wrap and org names differ in width, so a rule would sit
+   at a different x on each row; drop it there. */
+@media (max-width: 600px) {
+  .internship-table td.intern-role {
+    border-left: none;
+  }
 }
 
 /* ===== One-line takeaway under each publication =====
