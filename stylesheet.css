@@ -547,6 +547,7 @@ td.main-td {
   flex: 0 0 auto;
 }
 .hiring-callout a {
+  white-space: nowrap;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -624,8 +625,8 @@ td.main-td {
 .about-text p {
   margin: 0 0 12px 0;
   line-height: 1.6;
-  /* Avoid a lone word on a paragraph's last line where supported */
-  text-wrap: pretty;
+  /* No text-wrap: pretty here — Safari applies it to every line and leaves
+     the bio ragged on phones. Lone last words are prevented with .nowrap. */
 }
 .nowrap {
   white-space: nowrap;
